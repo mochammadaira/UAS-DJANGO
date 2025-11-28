@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🚗 Rental Mobil - Multi Page</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- AOS (Animate On Scroll) CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom Tailwind config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6F61',
+                        secondary: '#4ECDC4',
+                        accent: '#FFD166',
+                        dark: '#1A1A2E',
+                        light: '#F7F9FC',
+                        success: '#06D6A0',
+                        info: '#118AB2',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+        }
+
+        .card {
+            box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px -10px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn {
+            font-weight: 700;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            position: relative;
+            padding: 0.75rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #FF6F61, #4ECDC4);
+            color: white;
+            border-radius: 12px;
+        }
+
+        .nav-link:not(.active):hover {
+            background: rgba(255, 111, 97, 0.1);
+            border-radius: 12px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        table {
+            border-collapse: separate;
+            border-spacing: 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: #1A1A2E;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9fbfe;
+        }
+
+        tr:hover {
+            background-color: #edf7ff;
+        }
+    </style>
+</head>
+
+<body class="text-dark">
+
+    <!-- Header Hero -->
+    <header class="sticky top-0 z-50 bg-gradient-to-r from-primary to-secondary text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-6">
+            <h1 class="text-3xl md:text-4xl font-extrabold drop-shadow-lg text-center mb-4">
+                🚗 Rental Mobil Pro
+            </h1>
+            
+            <!-- Navigation -->
+            <nav class="flex justify-center gap-2 flex-wrap">
+                <button onclick="navigateTo('home')" class="nav-link active text-white font-semibold" id="nav-home">
+                    🏠 Home
+                </button>
+                <button onclick="navigateTo('mobil')" class="nav-link text-white font-semibold" id="nav-mobil">
+                    🚘 Mobil
+                </button>
+                <button onclick="navigateTo('pelanggan')" class="nav-link text-white font-semibold" id="nav-pelanggan">
+                    👥 Pelanggan
+                </button>
+                <button onclick="navigateTo('pemesanan')" class="nav-link text-white font-semibold" id="nav-pemesanan">
+                    📅 Pemesanan
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-10">
+
+        <!-- HOME PAGE -->
+        <div id="page-home" class="page active">
+            <div class="card bg-white rounded-2xl p-8 text-center" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-primary mb-4">Selamat Datang! 👋</h2>
+                <p class="text-lg text-gray-600 mb-8">
+                    Kelola mobil, pelanggan, dan pemesanan rental mobil Anda dengan mudah
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+                    <div class="card bg-gradient-to-br from-primary to-red-500 text-white p-6 rounded-2xl cursor-pointer" onclick="navigateTo('mobil')">
+                        <div class="text-5xl mb-4">🚘</div>
+                        <h3 class="text-2xl font-bold mb-2">Mobil</h3>
+                        <p class="text-sm opacity-90">Kelola daftar mobil rental</p>
+                    </div>
+
+                    <div class="card bg-gradient-to-br from-secondary to-teal-500 text-white p-6 rounded-2xl cursor-pointer" onclick="navigateTo('pelanggan')">
+                        <div class="text-5xl mb-4">👥</div>
+                        <h3 class="text-2xl font-bold mb-2">Pelanggan</h3>
+                        <p class="text-sm opacity-90">Kelola data pelanggan</p>
+                    </div>
+
+                    <div class="card bg-gradient-to-br from-info to-blue-600 text-white p-6 rounded-2xl cursor-pointer" onclick="navigateTo('pemesanan')">
+                        <div class="text-5xl mb-4">📅</div>
+                        <h3 class="text-2xl font-bold mb-2">Pemesanan</h3>
+                        <p class="text-sm opacity-90">Kelola transaksi pemesanan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MOBIL PAGE -->
+        <div id="page-mobil" class="page">
+            <div class="card bg-white rounded-2xl p-6" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-primary mb-6 flex items-center gap-2">
+                    <span>🚘</span> Daftar Mobil
+                </h2>
+                <div id="mobilList" class="overflow-x-auto mb-8"></div>
+
+                <h3 class="text-2xl font-bold text-secondary mt-8 mb-4">➕ Tambah Mobil Baru</h3>
+                <form id="mobilForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <input type="text" id="merk" placeholder="Merk" required
+                        class="px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:outline-none" />
+                    <input type="text" id="model" placeholder="Model" required
+                        class="px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:outline-none" />
+                    <input type="number" id="tahun" placeholder="Tahun" required
+                        class="px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:outline-none" />
+                    <input type="text" id="nomor_plat" placeholder="Nomor Plat" required
+                        class="px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:outline-none" />
+                    <button type="submit"
+                        class="btn bg-gradient-to-r from-primary to-red-500 text-white px-6 py-3 hover:from-red-500 hover:to-primary">
+                        Tambah Mobil
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- PELANGGAN PAGE -->
+        <div id="page-pelanggan" class="page">
+            <div class="card bg-white rounded-2xl p-6" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-secondary mb-6 flex items-center gap-2">
+                    <span>👥</span> Daftar Pelanggan
+                </h2>
+                <div id="pelangganList" class="overflow-x-auto mb-8"></div>
+
+                <h3 class="text-2xl font-bold text-primary mt-8 mb-4">➕ Tambah Pelanggan</h3>
+                <form id="pelangganForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <input type="text" id="nama" placeholder="Nama" required
+                        class="px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-secondary focus:outline-none" />
+                    <input type="text" id="no_telepon" placeholder="No Telepon" required
+                        class="px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-secondary focus:outline-none" />
+                    <input type="text" id="alamat" placeholder="Alamat" required
+                        class="px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-secondary focus:outline-none" />
+                    <button type="submit"
+                        class="btn bg-gradient-to-r from-secondary to-teal-500 text-white px-6 py-3 hover:from-teal-500 hover:to-secondary">
+                        Tambah Pelanggan
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- PEMESANAN PAGE -->
+        <div id="page-pemesanan" class="page">
+            <div class="card bg-white rounded-2xl p-6" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-info mb-6 flex items-center gap-2">
+                    <span>📅</span> Daftar Pemesanan
+                </h2>
+                <div id="pemesananList" class="overflow-x-auto mb-8"></div>
+
+                <h3 class="text-2xl font-bold text-accent mt-8 mb-4">➕ Buat Pemesanan Baru</h3>
+                <form id="pemesananForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
+                    <select id="mobilSelect" required
+                        class="px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-info focus:outline-none">
+                        <option value="">Pilih Mobil</option>
+                    </select>
+                    <select id="pelangganSelect" required
+                        class="px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-info focus:outline-none">
+                        <option value="">Pilih Pelanggan</option>
+                    </select>
+                    <input type="date" id="tanggal_mulai" required
+                        class="px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-info focus:outline-none" />
+                    <input type="date" id="tanggal_selesai" required
+                        class="px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-info focus:outline-none" />
+                    <input type="number" step="0.01" id="total_harga" placeholder="Total Harga" required
+                        class="px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-info focus:outline-none" />
+                    <button type="submit"
+                        class="btn bg-gradient-to-r from-info to-blue-600 text-white px-6 py-3 hover:from-blue-600 hover:to-info">
+                        Buat Pemesanan
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: true
+        });
+    </script>
+
+    <!-- Main JS -->
+    <script>
+        const API_URL = 'http://127.0.0.1:8000/api/';
+        let currentPage = 'home';
+
+        // Navigation Function
+        function navigateTo(page) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+
+            // Show selected page
+            document.getElementById(`page-${page}`).classList.add('active');
+            document.getElementById(`nav-${page}`).classList.add('active');
+
+            currentPage = page;
+
+            // Load data if not home
+            if (page !== 'home') {
+                loadData();
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function loadData() {
+            try {
+                if (currentPage === 'mobil' || currentPage === 'pemesanan') {
+                    await loadMobil();
+                }
+                if (currentPage === 'pelanggan' || currentPage === 'pemesanan') {
+                    await loadPelanggan();
+                }
+                if (currentPage === 'pemesanan') {
+                    await loadPemesanan();
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Gagal memuat data');
+            }
+        }
+
+        async function loadMobil() {
+            const res = await fetch(API_URL + 'mobil/');
+            const mobils = await res.json();
+            const mobilList = document.getElementById('mobilList');
+            
+            mobilList.innerHTML = `
+                <table class="min-w-full bg-white border border-gray-200 rounded-xl overflow-hidden">
+                    <thead class="bg-gradient-to-r from-primary to-secondary text-white">
+                        <tr>
+                            <th class="py-4 px-6 text-left font-bold">ID</th>
+                            <th class="py-4 px-6 text-left font-bold">Merk</th>
+                            <th class="py-4 px-6 text-left font-bold">Model</th>
+                            <th class="py-4 px-6 text-left font-bold">Tahun</th>
+                            <th class="py-4 px-6 text-left font-bold">Nomor Plat</th>
+                            <th class="py-4 px-6 text-left font-bold">Status</th>
+                            <th class="py-4 px-6 text-left font-bold">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${mobils.map(m => `
+                            <tr class="border-b border-gray-100 hover:bg-blue-50 transition-colors">
+                                <td class="py-4 px-6">${m.id}</td>
+                                <td class="py-4 px-6 font-semibold">${m.merk}</td>
+                                <td class="py-4 px-6">${m.model}</td>
+                                <td class="py-4 px-6">${m.tahun}</td>
+                                <td class="py-4 px-6"><span class="bg-gray-100 px-3 py-1 rounded-full font-mono text-sm">${m.nomor_plat}</span></td>
+                                <td class="py-4 px-6">
+                                    <span class="px-3 py-1 rounded-full text-sm font-semibold ${m.status === 'Tersedia' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">
+                                        ${m.status}
+                                    </span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <button onclick="deleteMobil(${m.id})"
+                                        class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition">
+                                        🗑️ Hapus
+                                    </button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+
+            // Update dropdown
+            const mobilSelect = document.getElementById('mobilSelect');
+            mobilSelect.innerHTML = '<option value="">Pilih Mobil</option>' + 
+                mobils.map(m => `<option value="${m.id}">${m.merk} ${m.model} (${m.nomor_plat})</option>`).join('');
+        }
+
+        async function loadPelanggan() {
+            const res = await fetch(API_URL + 'pelanggan/');
+            const pelanggans = await res.json();
+            const pelangganList = document.getElementById('pelangganList');
+            
+            pelangganList.innerHTML = `
+                <table class="min-w-full bg-white border border-gray-200 rounded-xl overflow-hidden">
+                    <thead class="bg-gradient-to-r from-secondary to-teal-500 text-white">
+                        <tr>
+                            <th class="py-4 px-6 text-left font-bold">ID</th>
+                            <th class="py-4 px-6 text-left font-bold">Nama</th>
+                            <th class="py-4 px-6 text-left font-bold">No Telepon</th>
+                            <th class="py-4 px-6 text-left font-bold">Alamat</th>
+                            <th class="py-4 px-6 text-left font-bold">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${pelanggans.map(p => `
+                            <tr class="border-b border-gray-100 hover:bg-green-50 transition-colors">
+                                <td class="py-4 px-6">${p.id}</td>
+                                <td class="py-4 px-6 font-semibold">${p.nama}</td>
+                                <td class="py-4 px-6">
+                                    <span class="bg-gray-100 px-3 py-1 rounded-full font-mono text-sm">📱 ${p.no_telepon}</span>
+                                </td>
+                                <td class="py-4 px-6">${p.alamat}</td>
+                                <td class="py-4 px-6">
+                                    <button onclick="deletePelanggan(${p.id})"
+                                        class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition">
+                                        🗑️ Hapus
+                                    </button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+
+            // Update dropdown
+            const pelangganSelect = document.getElementById('pelangganSelect');
+            pelangganSelect.innerHTML = '<option value="">Pilih Pelanggan</option>' + 
+                pelanggans.map(p => `<option value="${p.id}">${p.nama} - ${p.no_telepon}</option>`).join('');
+        }
+
+        async function loadPemesanan() {
+            const res = await fetch(API_URL + 'pemesanan/');
+            const pemesanans = await res.json();
+            const pemesananList = document.getElementById('pemesananList');
+            
+            pemesananList.innerHTML = `
+                <table class="min-w-full bg-white border border-gray-200 rounded-xl overflow-hidden">
+                    <thead class="bg-gradient-to-r from-info to-blue-600 text-white">
+                        <tr>
+                            <th class="py-4 px-6 text-left font-bold">ID</th>
+                            <th class="py-4 px-6 text-left font-bold">Mobil</th>
+                            <th class="py-4 px-6 text-left font-bold">Pelanggan</th>
+                            <th class="py-4 px-6 text-left font-bold">Tanggal Mulai</th>
+                            <th class="py-4 px-6 text-left font-bold">Tanggal Selesai</th>
+                            <th class="py-4 px-6 text-left font-bold">Total Harga</th>
+                            <th class="py-4 px-6 text-left font-bold">Status</th>
+                            <th class="py-4 px-6 text-left font-bold">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${pemesanans.map(p => `
+                            <tr class="border-b border-gray-100 hover:bg-indigo-50 transition-colors">
+                                <td class="py-4 px-6">${p.id}</td>
+                                <td class="py-4 px-6 font-semibold">🚗 ${p.mobil.merk} ${p.mobil.model}</td>
+                                <td class="py-4 px-6">👤 ${p.pelanggan.nama}</td>
+                                <td class="py-4 px-6">📅 ${p.tanggal_mulai}</td>
+                                <td class="py-4 px-6">📅 ${p.tanggal_selesai}</td>
+                                <td class="py-4 px-6">
+                                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full font-bold">
+                                        💰 Rp${parseFloat(p.total_harga).toLocaleString('id-ID')}
+                                    </span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <span class="px-3 py-1 rounded-full text-sm font-semibold ${p.status === 'Aktif' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'}">
+                                        ${p.status}
+                                    </span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <button onclick="deletePemesanan(${p.id})"
+                                        class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition">
+                                        🗑️ Hapus
+                                    </button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // Delete Functions
+        window.deleteMobil = async (id) => {
+            if (!confirm('Hapus mobil ini?')) return;
+            await fetch(API_URL + `mobil/${id}/`, { method: 'DELETE' });
+            loadMobil();
+        };
+
+        window.deletePelanggan = async (id) => {
+            if (!confirm('Hapus pelanggan ini?')) return;
+            await fetch(API_URL + `pelanggan/${id}/`, { method: 'DELETE' });
+            loadPelanggan();
+        };
+
+        window.deletePemesanan = async (id) => {
+            if (!confirm('Hapus pemesanan ini?')) return;
+            await fetch(API_URL + `pemesanan/${id}/`, { method: 'DELETE' });
+            loadPemesanan();
+        };
+
+        // Form Submissions
+        document.getElementById('mobilForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                merk: document.getElementById('merk').value,
+                model: document.getElementById('model').value,
+                tahun: parseInt(document.getElementById('tahun').value),
+                nomor_plat: document.getElementById('nomor_plat').value,
+                status: "Tersedia"
+            };
+            await fetch(API_URL + 'mobil/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            loadMobil();
+            e.target.reset();
+            alert('✅ Mobil berhasil ditambahkan!');
+        });
+
+        document.getElementById('pelangganForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                nama: document.getElementById('nama').value,
+                no_telepon: document.getElementById('no_telepon').value,
+                alamat: document.getElementById('alamat').value
+            };
+            await fetch(API_URL + 'pelanggan/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            loadPelanggan();
+            e.target.reset();
+            alert('✅ Pelanggan berhasil ditambahkan!');
+        });
+
+        document.getElementById('pemesananForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                mobil_id: parseInt(document.getElementById('mobilSelect').value),
+                pelanggan_id: parseInt(document.getElementById('pelangganSelect').value),
+                tanggal_mulai: document.getElementById('tanggal_mulai').value,
+                tanggal_selesai: document.getElementById('tanggal_selesai').value,
+                total_harga: parseFloat(document.getElementById('total_harga').value),
+                status: "Aktif"
+            };
+            await fetch(API_URL + 'pemesanan/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            loadPemesanan();
+            e.target.reset();
+            alert('✅ Pemesanan berhasil dibuat!');
+        });
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            navigateTo('home');
+        });
+    </script>
+
+</body>
+</html>
